@@ -1,0 +1,53 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: mern-alerts
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: mern-app-alerts
+      rules:
+        # Backend high error rate (5xx > 5% for 5m)
+        - alert: BackendHighErrorRate
+          expr: |
+            sum(rate(http_requests_total{status=~"5.."}[5m])) 
+            /
+            sum(rate(http_requests_total[5m])) > 0.05
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Backend 5xx error rate > 5%"
+            description: "High 5xx rate on backend over last 5 minutes."
+
+        # Backend CPU high (> 80% of a core for 10m)
+        - alert: BackendHighCPU
+          expr: sum(rate(container_cpu_usage_seconds_total{pod=~"backend.*"}[5m])) > 0.8
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Backend CPU > 80% for 10m"
+            description: "Sustained high CPU usage on backend pods."
+
+        # Backend memory high (> 500Mi)
+        - alert: BackendHighMemory
+          expr: avg(container_memory_usage_bytes{pod=~"backend.*"}) > 500 * 1024 * 1024
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Backend memory > 500Mi"
+            description: "Backend pods using high memory."
+
+        # MongoDB down (exporter cannot scrape)
+        - alert: MongoDBDown
+          expr: mongodb_up == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "MongoDB exporter reports MongoDB down"
+            description: "MongoDB instance not reachable by exporter."

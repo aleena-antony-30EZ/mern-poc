@@ -1,0 +1,24 @@
+PID: 378306 START: 1754892862338037504 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: init [sid=repo-20250811T061416Z-P0005c5c2/repo-20250811T061422Z-P0005c5c2]
+
+PID: 378306 START: 1754892862353946624 :git command None ['git', 'config', '--get', 'trace2.eventtarget'] with debug: : git config --get trace2.eventtarget 1>| 2>|
+
+PID: 378306 END: 1754892862356306944 :git command None ['git', 'config', '--get', 'trace2.eventtarget'] with debug: : git config --get trace2.eventtarget 1>| 2>|
+
+PID: 378306 END: 1754892862356441344 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: init [sid=repo-20250811T061416Z-P0005c5c2/repo-20250811T061422Z-P0005c5c2]
+
+PID: 455743 START: 1754976217349148160 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: add, prometheus-community, https://prometheus-community.github.io/helm-charts [sid=repo-20250812T052337Z-P0006f43f/repo-20250812T052337Z-P0006f43f]
+
+PID: 455743 END: 1754976217349890304 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: add, prometheus-community, https://prometheus-community.github.io/helm-charts [sid=repo-20250812T052337Z-P0006f43f/repo-20250812T052337Z-P0006f43f]
+
+PID: 455764 START: 1754976227796198912 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: add, prometheus-community, https://prometheus-community.github.io/helm-charts [sid=repo-20250812T052347Z-P0006f454/repo-20250812T052347Z-P0006f454]
+
+PID: 455764 END: 1754976227796641024 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: add, prometheus-community, https://prometheus-community.github.io/helm-charts [sid=repo-20250812T052347Z-P0006f454/repo-20250812T052347Z-P0006f454]
+
+PID: 455892 START: 1754976315409467904 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: update [sid=repo-20250812T052515Z-P0006f4d4/repo-20250812T052515Z-P0006f4d4]
+
+PID: 455892 END: 1754976315410259200 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: update [sid=repo-20250812T052515Z-P0006f4d4/repo-20250812T052515Z-P0006f4d4]
+
+PID: 457970 START: 1754976379383187968 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: update [sid=repo-20250812T052618Z-P0006fcf2/repo-20250812T052619Z-P0006fcf2]
+
+PID: 457970 END: 1754976379384459776 :+++++++++++++++NEW COMMAND+++++++++++++++++++ starting new command: update [sid=repo-20250812T052618Z-P0006fcf2/repo-20250812T052619Z-P0006fcf2]
+

@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-exporter
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-exporter
+  template:
+    metadata:
+      labels:
+        app: mongo-exporter
+    spec:
+      containers:
+        - name: mongo-exporter
+          image: bitnami/mongodb-exporter:0.40.0
+          ports:
+            - containerPort: 9216
+              name: metrics
+          env:
+            - name: MONGODB_URI
+              value:  mongodb://mongo-0.mongo.default.svc.cluster.local:27017  # 👈 use your mongo service
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-exporter
+  namespace: default
+  labels:
+    app: mongo-exporter
+spec:
+  selector:
+    app: mongo-exporter
+  ports:
+    - name: metrics      # Important: must match ServiceMonitor
+      protocol: TCP
+      port: 3001
+      targetPort: 9216
+

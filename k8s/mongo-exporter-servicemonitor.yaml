@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: mongo-exporter
+  namespace: monitoring
+  labels:
+    release: prometheus   # Make sure this matches your Prometheus Helm release name
+spec:
+  selector:
+    matchLabels:
+      app: mongo-exporter
+  namespaceSelector:
+    matchNames:
+      - default
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 30s
+
